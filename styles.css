@@ -15,5 +15,23 @@
 .shell input,.shell textarea,.shell [contenteditable="true"]{-webkit-user-select:text;user-select:text}
 
 html,body{overflow-x:clip} main,.workspace,.overview>div,fieldset.question{min-width:0} h1,.overview span,.step-title{overflow-wrap:anywhere}
-.question-scheme{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;padding:0;margin:1rem 0}
-.question-scheme li{flex:1 1 8rem;padding:.65rem .8rem;background:#edf3e8;border:1px solid #d1dfcb;border-radius:.4rem}
+/* Keep the scheme below the floated question legend. */
+.question-scheme {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.question-scheme li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: .65rem .8rem;
+  background: #edf3e8;
+  border: 1px solid #d1dfcb;
+  border-radius: .4rem;
+}
+.question > .hint { clear: both; }
+.numeric input { max-width: 100%; }
